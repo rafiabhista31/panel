@@ -1,0 +1,514 @@
+/* ============================================================
+   EastPanel Custom CSS
+   Extends RuangAdmin (Bootstrap 4 + FontAwesome)
+   ============================================================ */
+
+/* ---- CSS Variables ---- */
+:root {
+  --primary:        #3b2d8f;
+  --primary-light:  #6c5ce7;
+  --primary-dark:   #2d2070;
+  --success:        #00b894;
+  --warning:        #fdcb6e;
+  --danger:         #d63031;
+  --info:           #0984e3;
+  --sidebar-bg:     #1e1e2e;
+  --sidebar-text:   #cdd6f4;
+  --sidebar-active: #6c5ce7;
+  --topbar-bg:      #ffffff;
+  --body-bg:        #f4f6fc;
+  --card-radius:    0.75rem;
+  --transition:     0.25s ease;
+}
+
+/* ============================================================
+   GLOBAL / BASE
+   ============================================================ */
+body {
+  background-color: var(--body-bg);
+  font-family: 'Nunito', 'Segoe UI', sans-serif;
+}
+
+a {
+  color: var(--primary-light);
+  transition: color var(--transition);
+}
+a:hover { color: var(--primary); }
+
+/* ============================================================
+   CUSTOM SCROLLBAR (webkit)
+   ============================================================ */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: #f1f1f1; }
+::-webkit-scrollbar-thumb {
+  background: var(--primary-light);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover { background: var(--primary); }
+
+/* ============================================================
+   SIDEBAR OVERRIDES
+   ============================================================ */
+#accordionSidebar,
+.sidebar {
+  background-color: var(--sidebar-bg) !important;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Brand / Logo area */
+/* Brand / Logo area */
+.sidebar .sidebar-brand {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+  height: 80px;
+  min-height: 80px;
+  padding: 0 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sidebar .sidebar-brand-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sidebar .sidebar-brand-icon img {
+  width: 120px !important;
+  height: 55px !important;
+  max-width: none !important;
+  object-fit: contain;
+}
+
+.sidebar .sidebar-brand-text {
+  color: #ffffff !important;
+  font-weight: 800;
+  font-size: 1.1rem;
+  letter-spacing: 0.05em;
+}
+
+.sidebar .sidebar-brand-icon i {
+  color: rgba(255,255,255,0.85);
+}
+
+/* Nav links */
+.sidebar .nav-item .nav-link {
+  color: var(--sidebar-text) !important;
+  padding: 0.65rem 1.25rem;
+  border-radius: 0.4rem;
+  margin: 0.1rem 0.5rem;
+  transition: background var(--transition), color var(--transition);
+}
+.sidebar .nav-item .nav-link:hover {
+  background: rgba(108, 92, 231, 0.18);
+  color: #ffffff !important;
+}
+.sidebar .nav-item.active > .nav-link,
+.sidebar .nav-item .nav-link.active {
+  background: var(--sidebar-active) !important;
+  color: #ffffff !important;
+  font-weight: 600;
+  box-shadow: 0 4px 12px rgba(108,92,231,0.4);
+}
+.sidebar .nav-item .nav-link i {
+  color: rgba(255,255,255,0.6);
+  margin-right: 0.5rem;
+  transition: color var(--transition);
+}
+.sidebar .nav-item.active > .nav-link i,
+.sidebar .nav-item .nav-link.active i,
+.sidebar .nav-item .nav-link:hover i {
+  color: #ffffff;
+}
+
+/* Divider */
+.sidebar .sidebar-divider {
+  border-top: 1px solid rgba(255,255,255,0.1);
+  margin: 0.5rem 1rem;
+}
+
+/* Section heading */
+.sidebar .sidebar-heading {
+  color: rgba(255,255,255,0.4) !important;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.5rem 1.25rem;
+}
+
+/* Version badge at bottom */
+.sidebar-version {
+  margin-top: auto;
+  padding: 0.75rem 1.25rem;
+  font-size: 0.7rem;
+  color: rgba(255,255,255,0.3);
+  border-top: 1px solid rgba(255,255,255,0.08);
+  text-align: center;
+}
+
+/* ============================================================
+   TOPBAR
+   ============================================================ */
+.topbar {
+  background-color: var(--topbar-bg) !important;
+  box-shadow: 0 1px 8px rgba(0,0,0,0.08) !important;
+}
+.topbar .navbar-nav .nav-link {
+  color: #5a5c69;
+}
+.topbar .navbar-nav .nav-link:hover {
+  color: var(--primary);
+}
+.topbar #sidebarToggle,
+.topbar #sidebarToggleTop {
+  color: var(--primary);
+}
+.topbar .topbar-divider {
+  border-right: 1px solid #e3e6f0;
+}
+
+/* ============================================================
+   CARDS
+   ============================================================ */
+.card {
+  border: none !important;
+  border-radius: var(--card-radius) !important;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+  transition: box-shadow var(--transition), transform var(--transition);
+}
+.card:hover {
+  box-shadow: 0 6px 20px rgba(0,0,0,0.12);
+  transform: translateY(-2px);
+}
+.card .card-header {
+  border-radius: calc(var(--card-radius) - 1px) calc(var(--card-radius) - 1px) 0 0 !important;
+  font-weight: 700;
+}
+
+/* Stat cards with colored left border */
+.card-stat {
+  border-left: 4px solid var(--primary) !important;
+}
+.card-stat.border-primary  { border-left-color: var(--primary) !important; }
+.card-stat.border-success  { border-left-color: var(--success) !important; }
+.card-stat.border-warning  { border-left-color: var(--warning) !important; }
+.card-stat.border-danger   { border-left-color: var(--danger)  !important; }
+.card-stat.border-info     { border-left-color: var(--info)    !important; }
+
+/* Gradient stat cards */
+.card-gradient-primary {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+  color: #fff;
+}
+.card-gradient-success {
+  background: linear-gradient(135deg, #00b894 0%, #00cec9 100%);
+  color: #fff;
+}
+.card-gradient-warning {
+  background: linear-gradient(135deg, #fdcb6e 0%, #e17055 100%);
+  color: #fff;
+}
+.card-gradient-danger {
+  background: linear-gradient(135deg, #d63031 0%, #e17055 100%);
+  color: #fff;
+}
+.card-gradient-info {
+  background: linear-gradient(135deg, #0984e3 0%, #74b9ff 100%);
+  color: #fff;
+}
+.card-gradient-primary .text-muted,
+.card-gradient-success .text-muted,
+.card-gradient-warning .text-muted,
+.card-gradient-danger .text-muted,
+.card-gradient-info .text-muted {
+  color: rgba(255,255,255,0.75) !important;
+}
+
+/* ============================================================
+   BUTTONS
+   ============================================================ */
+.btn-primary,
+.btn-primary:focus {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%) !important;
+  border-color: var(--primary) !important;
+  color: #fff !important;
+  box-shadow: 0 4px 12px rgba(59,45,143,0.3);
+  transition: box-shadow var(--transition), transform var(--transition);
+}
+.btn-primary:hover {
+  box-shadow: 0 6px 18px rgba(59,45,143,0.45);
+  transform: translateY(-1px);
+}
+.btn-primary:active { transform: translateY(0); }
+
+.btn-success  { background-color: var(--success) !important; border-color: var(--success) !important; }
+.btn-warning  { background-color: var(--warning) !important; border-color: var(--warning) !important; color: #fff !important; }
+.btn-danger   { background-color: var(--danger)  !important; border-color: var(--danger)  !important; }
+.btn-info     { background-color: var(--info)    !important; border-color: var(--info)    !important; }
+
+/* ============================================================
+   BADGES
+   ============================================================ */
+.badge {
+  border-radius: 50px !important;
+  padding: 0.3em 0.75em !important;
+  font-weight: 600;
+  font-size: 0.72em;
+}
+.badge-primary { background-color: var(--primary-light) !important; }
+.badge-success { background-color: var(--success) !important; }
+.badge-warning { background-color: var(--warning) !important; color: #fff; }
+.badge-danger  { background-color: var(--danger)  !important; }
+.badge-info    { background-color: var(--info)    !important; }
+
+/* Role / status pill badges */
+.badge-role-admin { background: linear-gradient(135deg, var(--primary), var(--primary-light)); color: #fff; }
+.badge-role-user  { background-color: #6c757d; color: #fff; }
+.badge-active     { background-color: var(--success); color: #fff; }
+.badge-inactive   { background-color: var(--danger);  color: #fff; }
+
+/* ============================================================
+   LOGIN PAGE
+   ============================================================ */
+.login-page {
+  min-height: 100vh;
+  background: linear-gradient(135deg, var(--primary) 0%, #0f0c29 50%, #302b63 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.login-card {
+  background: #fff;
+  border-radius: 1rem;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+  padding: 2.5rem 2rem;
+  width: 100%;
+  max-width: 420px;
+}
+.login-card .login-brand {
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+.login-card .login-brand h1 {
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: var(--primary);
+}
+.login-card .login-brand p {
+  color: #6c757d;
+  font-size: 0.9rem;
+}
+.login-card .form-control:focus {
+  border-color: var(--primary-light);
+  box-shadow: 0 0 0 0.2rem rgba(108,92,231,0.25);
+}
+.login-card .btn-login {
+  width: 100%;
+  padding: 0.75rem;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+/* ============================================================
+   FILE MANAGER
+   ============================================================ */
+.file-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 1rem;
+}
+.file-card {
+  background: #fff;
+  border-radius: 0.6rem;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+  padding: 1rem 0.5rem;
+  text-align: center;
+  cursor: pointer;
+  transition: box-shadow var(--transition), transform var(--transition), background var(--transition);
+  border: 2px solid transparent;
+}
+.file-card:hover {
+  box-shadow: 0 4px 16px rgba(108,92,231,0.2);
+  transform: translateY(-3px);
+  border-color: var(--primary-light);
+}
+.file-card.selected {
+  border-color: var(--primary);
+  background: rgba(108,92,231,0.06);
+}
+.file-card .file-icon {
+  font-size: 2.5rem;
+  margin-bottom: 0.4rem;
+}
+.file-card .file-icon.folder { color: #fdcb6e; }
+.file-card .file-icon.php    { color: #6c5ce7; }
+.file-card .file-icon.image  { color: #00b894; }
+.file-card .file-icon.text   { color: #0984e3; }
+.file-card .file-icon.zip    { color: #e17055; }
+.file-card .file-icon.other  { color: #b2bec3; }
+.file-card .file-name {
+  font-size: 0.75rem;
+  word-break: break-all;
+  color: #2d3436;
+  font-weight: 600;
+}
+.file-card .file-size {
+  font-size: 0.65rem;
+  color: #adb5bd;
+  margin-top: 0.2rem;
+}
+
+/* Breadcrumb path */
+.file-breadcrumb {
+  background: #fff;
+  border-radius: 0.5rem;
+  padding: 0.6rem 1rem;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.07);
+  margin-bottom: 1rem;
+}
+.file-breadcrumb .breadcrumb {
+  margin: 0;
+  background: transparent;
+  padding: 0;
+}
+.file-breadcrumb .breadcrumb-item a {
+  color: var(--primary-light);
+  font-weight: 600;
+}
+.file-breadcrumb .breadcrumb-item.active {
+  color: var(--primary);
+  font-weight: 700;
+}
+
+/* ============================================================
+   DASHBOARD
+   ============================================================ */
+.stat-card-value {
+  font-size: 2rem;
+  font-weight: 800;
+  line-height: 1;
+}
+.stat-card-label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  opacity: 0.75;
+}
+.stat-card-icon {
+  font-size: 2.5rem;
+  opacity: 0.25;
+}
+
+/* Animated counter placeholder */
+.counter-animate {
+  display: inline-block;
+  transition: all 0.5s ease;
+}
+
+/* ============================================================
+   PAGE TRANSITIONS
+   ============================================================ */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.content,
+#content,
+#content-wrapper .container-fluid {
+  animation: fadeIn 0.3s ease forwards;
+}
+
+/* ============================================================
+   RESPONSIVE FIXES
+   ============================================================ */
+@media (max-width: 768px) {
+  /* Mobile sidebar toggle */
+  .sidebar { min-width: 0; }
+  .sidebar.toggled { overflow: visible; }
+
+  /* Responsive tables */
+  .table-responsive {
+    border-radius: var(--card-radius);
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .table-responsive table {
+    min-width: 600px;
+  }
+
+  /* Login card full width */
+  .login-card {
+    max-width: 100%;
+    border-radius: 0;
+    min-height: 100vh;
+  }
+
+  /* File grid fewer columns */
+  .file-grid {
+    grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
+  }
+
+  /* Stat cards */
+  .stat-card-value { font-size: 1.5rem; }
+}
+
+@media (max-width: 576px) {
+  .card { border-radius: 0.5rem !important; }
+  .topbar .d-sm-inline { display: none !important; }
+}
+
+/* ============================================================
+   MISC UTILITIES
+   ============================================================ */
+.text-primary  { color: var(--primary)       !important; }
+.text-purple   { color: var(--primary-light) !important; }
+.bg-primary    { background-color: var(--primary) !important; }
+.border-primary{ border-color: var(--primary) !important; }
+
+/* Table row hover */
+.table-hover tbody tr:hover {
+  background-color: rgba(108,92,231,0.05);
+}
+
+/* Form controls focus */
+.form-control:focus,
+.custom-select:focus {
+  border-color: var(--primary-light);
+  box-shadow: 0 0 0 0.2rem rgba(108,92,231,0.2);
+}
+
+/* Pagination active */
+.page-item.active .page-link {
+  background-color: var(--primary) !important;
+  border-color: var(--primary) !important;
+}
+.page-link { color: var(--primary-light); }
+.page-link:hover { color: var(--primary); }
+
+/* Progress bars */
+.progress-bar { background-color: var(--primary-light); }
+.progress-bar.bg-success { background-color: var(--success) !important; }
+.progress-bar.bg-warning { background-color: var(--warning) !important; }
+.progress-bar.bg-danger  { background-color: var(--danger)  !important; }
+
+/* Alert variants */
+.alert-primary {
+  background-color: rgba(108,92,231,0.12);
+  border-color: var(--primary-light);
+  color: var(--primary);
+}
+
+/* Code blocks in file editor */
+.file-editor textarea.form-control {
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 0.85rem;
+  min-height: 400px;
+  background: #1e1e2e;
+  color: #cdd6f4;
+  border: 1px solid #3b2d8f;
+  border-radius: 0.4rem;
+  resize: vertical;
+}
