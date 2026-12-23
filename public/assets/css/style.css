@@ -772,7 +772,9 @@ a {
 /* ===== 10. Footer ===== */
 .site-footer {
   padding: 55px 0 20px;
-  background: #070b13;
+  background: #fff;
+  border-top: 1px solid #e5e9f0;
+  color: #0b1420;
 }
 
 .footer-main {
@@ -788,7 +790,7 @@ a {
 
 .footer-main p {
   max-width: 270px;
-  color: #8491a5;
+  color: #475569;
   font-size: 12px;
 }
 
@@ -796,25 +798,25 @@ a {
   display: flex;
   flex-direction: column;
   gap: 11px;
-  color: #95a1b3;
+  color: #475569;
   font-size: 11px;
 }
 
 .footer-main > div > b {
   margin-bottom: 5px;
-  color: #eef2fa;
+  color: #0b1420;
 }
 
 .footer-main a:hover {
-  color: #a3f36b;
+  color: #3f8f1f;
 }
 
 .footer-bottom {
   display: flex;
   justify-content: space-between;
   padding-top: 18px;
-  border-top: 1px solid #ffffff16;
-  color: #647187;
+  border-top: 1px solid #e5e9f0;
+  color: #475569;
   font-size: 10px;
 }
 
@@ -1011,11 +1013,37 @@ a {
   }
 }
 
-/* ===== Bagian yang tetap gelap ===== */
-.cta, .site-footer {
+.cta {
   color: #ffffff;
 }
 
 .cta .eyebrow, .cta h2 span {
   color: #a3f36b;
+}
+
+/* ukuran logo footer */
+.footer-brand .brand-logo {
+  height: 100px;
+}
+
+.price small {
+  color: #6b7280;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+#hosting .price-grid {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+@media (max-width: 1000px) {
+  #hosting .price-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 650px) {
+  #hosting .price-grid {
+    grid-template-columns: 1fr;
+  }
 }
